@@ -122,7 +122,7 @@ const ContactPage: React.FC = () => {
       setErrors((previous) =>
         previous[field as FieldName]
           ? { ...previous, [field]: undefined }
-          : previous
+          : previous,
       );
     };
 
@@ -155,7 +155,7 @@ const ContactPage: React.FC = () => {
       setStatus({
         kind: "warning",
         text: `Votre précédent message vient de partir. Merci de patienter encore ${Math.ceil(
-          wait / 1000
+          wait / 1000,
         )} s avant d'en envoyer un autre.`,
       });
       return;
@@ -177,7 +177,7 @@ const ContactPage: React.FC = () => {
             timeZone: "Europe/Paris",
           }),
         },
-        { publicKey: EMAILJS.publicKey }
+        { publicKey: EMAILJS.publicKey },
       )
       .then(
         () => {
@@ -192,7 +192,7 @@ const ContactPage: React.FC = () => {
               "Une erreur est survenue lors de l'envoi du message : " +
               error.text,
           });
-        }
+        },
       )
       .finally(() => setSending(false));
   };
@@ -215,164 +215,178 @@ const ContactPage: React.FC = () => {
   const StatusIcon = status && statusStyles[status.kind].Icon;
 
   return (
-    <div className="relative isolate overflow-hidden">
-      <Watermark className="top-10 -right-[14%] h-[24rem] md:h-[34rem]" />
+    // flex-1: the box fills the page down to the footer, so nothing clips the watermark halfway
+    <div className="relative isolate flex-1 overflow-hidden">
+      <Watermark className="top-10 -right-[14%] h-[24rem] md:h-[min(34rem,calc(100svh-11rem))]" />
       {/* On a laptop the page fits the screen with its footer, even 1366 x 768: no scroll for a form */}
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-28 pb-24 md:pt-36 md:pb-32 lg:grid-cols-2 lg:gap-16 lg:pt-20 lg:pb-8">
-        {/* The title sits where the about page's does (144 px); only this column
-            moves down, the taller form keeps the page from growing */}
-        <div className="animate-rise lg:pt-16">
-          <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1]">
-            Mon profil vous intéresse&nbsp;? <br />
-            Contactez-moi
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Ensemble, faisons progresser le monde...
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-8 flex max-w-md items-center gap-4 rounded-lg border border-border bg-card p-4 shadow-card transition-[border-color,transform] duration-200 ease-soft hover:-translate-y-0.5 hover:border-border-strong"
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-muted">
-              <Mail strokeWidth={1.75} className="size-5" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm text-muted-foreground">
-                Envoyez-moi un e-mail à
+      <div className="mx-auto max-w-6xl px-6 pt-28 pb-24 md:pt-36 md:pb-32 lg:pt-28 lg:pb-8">
+        {/* The title is centered above the two blocks, on one line when the screen is wide */}
+        <h1 className="animate-rise text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-center md:text-4xl md:leading-[1.1]">
+          Mon profil vous intéresse&nbsp;? <br className="lg:hidden" />
+          Contactez-moi
+        </h1>
+
+        {/* Under the title, side by side against the center line: the line and the
+            e-mail on the left, the form on the right, the left block centered on the form */}
+        <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+          <div className="w-full max-w-lg animate-rise md:mx-auto md:text-center lg:mx-0 lg:justify-self-end">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Ensemble, faisons progresser le monde...
+            </p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-6 flex items-center gap-4 rounded-lg border border-border bg-card p-4 text-left shadow-card transition-[border-color,transform] duration-200 ease-soft hover:-translate-y-0.5 hover:border-border-strong"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-muted">
+                <Mail strokeWidth={1.75} className="size-5" />
               </span>
-              {/* Breaks only before the @ when the card is too narrow */}
-              <span className="block font-semibold">
-                <span className="whitespace-nowrap">{emailUser}</span>
-                <wbr />
-                <span className="whitespace-nowrap">@{emailDomain}</span>
-              </span>
-            </span>
-          </a>
-        </div>
-
-        <form
-          ref={formRef}
-          onSubmit={handleMailSending}
-          noValidate
-          aria-labelledby="contact-form-title"
-          className="w-full max-w-lg animate-rise rounded-lg border border-border bg-card p-5 shadow-card md:p-6 lg:justify-self-end"
-        >
-          <h2 id="contact-form-title" className="text-lg md:text-xl">
-            Envoyez un message ici
-          </h2>
-
-          <div className="mt-5 space-y-4 lg:mt-4 lg:space-y-3">
-            {/* Side by side on a laptop: the page then fits a 1280 x 650 window */}
-            <div className="grid gap-4 lg:grid-cols-2">
-            <div>
-              <label htmlFor="name" className="text-sm font-semibold">
-                Nom
-              </label>
-              <input
-                id="name"
-                name="name"
-                required
-                autoComplete="name"
-                placeholder="Votre nom"
-                value={values.name}
-                onChange={update("name")}
-                className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
-                {...errorProps("name")}
-              />
-              {fieldError("name")}
-            </div>
-
-            <div>
-              <label htmlFor="email" className="text-sm font-semibold">
-                Adresse e-mail
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="vous@exemple.fr"
-                value={values.email}
-                onChange={update("email")}
-                className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
-                {...errorProps("email")}
-              />
-              {fieldError("email")}
-            </div>
-            </div>
-
-            <div>
-              <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor="message" className="text-sm font-semibold">
-                  Message
-                </label>
-                <span
-                  id="message-count"
-                  className="text-xs text-muted-foreground tabular-nums"
-                >
-                  {values.message.length} / {MESSAGE_MAX_LENGTH}
+              <span className="min-w-0">
+                <span className="block text-sm text-muted-foreground">
+                  Envoyez-moi un e-mail à
                 </span>
+                {/* Breaks only before the @ when the card is too narrow */}
+                <span className="block font-semibold">
+                  <span className="whitespace-nowrap">{emailUser}</span>
+                  <wbr />
+                  <span className="whitespace-nowrap">@{emailDomain}</span>
+                </span>
+              </span>
+            </a>
+          </div>
+
+          <form
+            ref={formRef}
+            onSubmit={handleMailSending}
+            noValidate
+            aria-labelledby="contact-form-title"
+            className="w-full max-w-lg animate-rise rounded-lg border border-border bg-card p-5 shadow-card md:mx-auto md:p-6 lg:mx-0 lg:justify-self-start"
+          >
+            <h2 id="contact-form-title" className="text-lg md:text-xl">
+              Envoyez un message ici
+            </h2>
+
+            <div className="mt-5 space-y-4 lg:mt-4 lg:space-y-3">
+              {/* Side by side on a laptop: the page then fits a 1280 x 650 window */}
+              <div className="grid gap-4 lg:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="text-sm font-semibold">
+                    Nom
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder="Votre nom"
+                    value={values.name}
+                    onChange={update("name")}
+                    className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
+                    {...errorProps("name")}
+                  />
+                  {fieldError("name")}
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="text-sm font-semibold">
+                    Adresse e-mail
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="vous@exemple.fr"
+                    value={values.email}
+                    onChange={update("email")}
+                    className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
+                    {...errorProps("email")}
+                  />
+                  {fieldError("email")}
+                </div>
               </div>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={3}
-                maxLength={MESSAGE_MAX_LENGTH}
-                placeholder="Votre message"
-                value={values.message}
-                onChange={update("message")}
-                className={cn(fieldClasses, "mt-1.5 block min-h-28 max-h-56 resize-y py-2.5")}
-                {...errorProps("message")}
-              />
-              {fieldError("message")}
-            </div>
-          </div>
 
-          {/* Trap for bots: off screen, out of the tab order and hidden from screen readers */}
-          <div aria-hidden className="absolute -left-[10000px] size-px overflow-hidden">
-            <label htmlFor="website">Site web</label>
-            <input
-              id="website"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              value={values.website}
-              onChange={update("website")}
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={sending}
-            className={buttonClasses({ className: "mt-6 w-full sm:w-auto" })}
-          >
-            {sending ? (
-              <LoaderCircle strokeWidth={1.75} className="animate-spin" />
-            ) : (
-              <Send strokeWidth={1.75} />
-            )}
-            {sending ? "Envoi en cours" : "Envoyer"}
-          </button>
-
-          <p role="status" className="mt-4 flex items-start gap-2 text-sm empty:mt-0">
-            {status && StatusIcon && (
-              <>
-                <StatusIcon
-                  strokeWidth={1.75}
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <label htmlFor="message" className="text-sm font-semibold">
+                    Message
+                  </label>
+                  <span
+                    id="message-count"
+                    className="text-xs text-muted-foreground tabular-nums"
+                  >
+                    {values.message.length} / {MESSAGE_MAX_LENGTH}
+                  </span>
+                </div>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={3}
+                  maxLength={MESSAGE_MAX_LENGTH}
+                  placeholder="Votre message"
+                  value={values.message}
+                  onChange={update("message")}
                   className={cn(
-                    "mt-px size-4 shrink-0",
-                    statusStyles[status.kind].color
+                    fieldClasses,
+                    "mt-1.5 block min-h-28 max-h-56 resize-y py-2.5",
                   )}
+                  {...errorProps("message")}
                 />
-                <span className={statusStyles[status.kind].color}>
-                  {status.text}
-                </span>
-              </>
-            )}
-          </p>
-        </form>
+                {fieldError("message")}
+              </div>
+            </div>
+
+            {/* Trap for bots: off screen, out of the tab order and hidden from screen readers */}
+            <div
+              aria-hidden
+              className="absolute -left-[10000px] size-px overflow-hidden"
+            >
+              <label htmlFor="website">Site web</label>
+              <input
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.website}
+                onChange={update("website")}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={sending}
+              className={buttonClasses({ className: "mt-6 w-full sm:w-auto" })}
+            >
+              {sending ? (
+                <LoaderCircle strokeWidth={1.75} className="animate-spin" />
+              ) : (
+                <Send strokeWidth={1.75} />
+              )}
+              {sending ? "Envoi en cours" : "Envoyer"}
+            </button>
+
+            <p
+              role="status"
+              className="mt-4 flex items-start gap-2 text-sm empty:mt-0"
+            >
+              {status && StatusIcon && (
+                <>
+                  <StatusIcon
+                    strokeWidth={1.75}
+                    className={cn(
+                      "mt-px size-4 shrink-0",
+                      statusStyles[status.kind].color,
+                    )}
+                  />
+                  <span className={statusStyles[status.kind].color}>
+                    {status.text}
+                  </span>
+                </>
+              )}
+            </p>
+          </form>
+        </div>
       </div>
     </div>
   );

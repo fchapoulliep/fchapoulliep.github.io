@@ -175,6 +175,10 @@
     color-scheme: light;
     /* No jump of the layout when a menu or an image locks the scroll */
     scrollbar-gutter: stable;
+    /* The strip is a real scrollbar on every page: on a page too short to scroll
+       (about, contact) the gutter stayed an empty band that cut the watermark
+       15 px before the edge of the window */
+    overflow-y: scroll;
   }
   html.dark {
     color-scheme: dark;

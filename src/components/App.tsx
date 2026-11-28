@@ -58,7 +58,7 @@ const Layout: React.FC = () => (
     <Cursor />
     <div className="flex min-h-svh flex-col">
       <NavigationBar />
-      <main className="flex-1">
+      <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
       <SiteFooter />
