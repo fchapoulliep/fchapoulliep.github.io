@@ -61,10 +61,10 @@ const PortfolioPage: React.FC = () => {
         <Watermark className="top-1/2 -right-[12%] h-[85%] -translate-y-1/2 md:h-[105%]" />
         <div className="mx-auto w-full max-w-6xl animate-rise px-6 pt-24 pb-20 md:pt-28">
           {/* On a narrow phone the name breaks after the first name, never at the hyphen */}
-          <h1 className="text-[1.75rem] leading-[1.15] sm:text-5xl sm:leading-[1.1] lg:text-6xl lg:leading-[1.05]">
+          <h1 className="text-display">
             Florian <span className="whitespace-nowrap">Chapoullié-Pino</span>
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground md:text-xl">
+          <p className="mt-4 text-lede text-muted-foreground">
             Développeur Full-Stack IA
           </p>
           <p className="mt-6 max-w-prose leading-relaxed">

@@ -167,6 +167,61 @@
   }
 }
 
+/*
+ * The type scale, by role (florian-design, "Les tailles de texte"). Each role has one size per
+ * screen step, defined here and nowhere else: the pages only say text-title, text-lede... Steps at
+ * 48rem (tablet) and 64rem (laptop), never above: the sites measured on 2026-11-28 stop growing
+ * their text at about 1280 px. The body (16), the interface (14) and the caption (12) do not move,
+ * so they stay text-base, text-sm and text-xs.
+ */
+:root {
+  --fs-display: 2.125rem;
+  --lh-display: 1.05;
+  --fs-title: 1.5rem;
+  --lh-title: 1.2;
+  --fs-heading: 1.375rem;
+  --lh-heading: 1.2;
+  --fs-subheading: 1.125rem;
+  --lh-subheading: 1.3;
+  --fs-lede: 1.125rem;
+  --lh-lede: 1.6;
+}
+@media (min-width: 40rem) {
+  :root {
+    --fs-title: 1.875rem;
+    --lh-title: 1.15;
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    --fs-display: 3rem;
+    --fs-title: 2.25rem;
+    --lh-title: 1.1;
+    --fs-heading: 1.625rem;
+    --fs-subheading: 1.25rem;
+    --fs-lede: 1.25rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --fs-display: 3.75rem;
+    --fs-title: 3rem;
+  }
+}
+
+@theme inline {
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-title);
+  --text-heading: var(--fs-heading);
+  --text-heading--line-height: var(--lh-heading);
+  --text-subheading: var(--fs-subheading);
+  --text-subheading--line-height: var(--lh-subheading);
+  --text-lede: var(--fs-lede);
+  --text-lede--line-height: var(--lh-lede);
+}
+
 @layer base {
   * {
     @apply border-border;

@@ -219,11 +219,11 @@ const ContactPage: React.FC = () => {
       <Watermark className="top-10 -right-[14%] h-[24rem] md:top-[calc(50%+2rem)] md:h-[min(34rem,calc(100svh-13rem))] md:-translate-y-1/2" />
       <div className="mx-auto w-full max-w-3xl px-6 pt-28 pb-24 md:pt-36 md:pb-32 lg:my-auto lg:py-8">
         <header className="animate-rise">
-          <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1] lg:text-5xl">
+          <h1 className="text-title">
             Mon profil vous intéresse&nbsp;? <br />
             Contactez-moi
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-lede text-muted-foreground">
             Ensemble, faisons progresser le monde...
           </p>
         </header>

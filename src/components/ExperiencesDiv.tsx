@@ -71,7 +71,7 @@ const ExperiencesDiv = forwardRef<HTMLElement, ExperiencesDivProps>(
                 {experienceNumber(index)}
               </span>
             </p>
-            <h3 id={`${slug}-title`} className="mt-1 text-xl md:text-2xl">
+            <h3 id={`${slug}-title`} className="mt-1 text-heading">
               <span
                 className="inline-block"
                 style={target ? { viewTransitionName: "exp-title" } : undefined}

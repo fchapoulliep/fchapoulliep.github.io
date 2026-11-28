@@ -19,10 +19,10 @@ const DescriptionPage: React.FC = () => (
   <div className="relative isolate flex flex-1 flex-col overflow-x-clip md:pt-16">
     <Watermark className="top-10 -right-[14%] h-[24rem] md:top-[calc(50%+2rem)] md:h-[min(34rem,calc(100svh-13rem))] md:-translate-y-1/2" />
     <section className="mx-auto w-full max-w-6xl animate-rise px-6 pt-28 pb-14 md:my-auto md:py-12">
-      <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1]">
+      <h1 className="text-title">
         Que faut-il savoir sur moi&nbsp;?
       </h1>
-      <p className="mt-6 max-w-prose text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-6 max-w-prose text-lede text-muted-foreground">
         <strong className="font-semibold text-foreground">
           Actuellement en alternance chez Leveria en tant que développeur
           full-stack IA,

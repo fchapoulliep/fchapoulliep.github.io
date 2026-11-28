@@ -80,7 +80,7 @@ export const ProfessionalProjects: React.FC = () => (
           </span>
           <div className="col-start-2 md:col-start-3 md:row-start-1">
             {/* As high as the dot, so the company sits level with it and the period */}
-            <h3 className="text-lg md:flex md:min-h-10 md:items-center md:text-xl">
+            <h3 className="text-subheading md:flex md:min-h-10 md:items-center">
               {company}
             </h3>
             <p className="mt-1 font-semibold text-muted-foreground md:mt-0">
@@ -141,7 +141,7 @@ export const PersonalProjects: React.FC = () => {
               }
             />
             <div className="flex flex-1 flex-col p-5 md:p-6">
-              <h3 className="text-lg md:text-xl">{project.title}</h3>
+              <h3 className="text-subheading">{project.title}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">
                 {project.description}
               </p>

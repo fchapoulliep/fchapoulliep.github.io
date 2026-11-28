@@ -64,10 +64,10 @@ const ExperiencesPage: React.FC = () => {
     <div className="relative isolate overflow-x-clip">
       <Watermark className="top-10 -right-[14%] h-[24rem] md:h-[34rem]" />
       <header className="mx-auto max-w-6xl animate-rise px-6 pt-28 pb-10 md:pt-36 md:pb-14">
-        <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1]">
+        <h1 className="text-title">
           Retours d'expérience
         </h1>
-        <p className="mt-6 max-w-prose text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-prose text-lede text-muted-foreground">
           Mes projets scolaires : ce que chacun m'a appris, avec son retour
           d'expérience complet en PDF.
         </p>
