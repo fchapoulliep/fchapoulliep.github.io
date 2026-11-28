@@ -1,7 +1,7 @@
 /**
  * ContactPage.tsx
  * @file ContactPage.tsx
- * @description Contact page: my e-mail address and a form sent with EmailJS.
+ * @description Contact page: a form sent with EmailJS, and my links (e-mail, LinkedIn, GitHub).
  */
 
 import React, { ChangeEvent, FormEvent, useRef, useState } from "react";
@@ -10,22 +10,19 @@ import {
   CircleAlert,
   CircleCheck,
   LoaderCircle,
-  Mail,
   Send,
   TriangleAlert,
 } from "lucide-react";
 
+import SocialLinks from "./SocialLinks";
 import Watermark from "./brand/Watermark";
 import { buttonClasses } from "./ui/button";
 import { cn } from "../lib/cn";
 import {
-  CONTACT_EMAIL,
   EMAILJS,
   MESSAGE_MAX_LENGTH,
   SEND_COOLDOWN_MS,
 } from "../config";
-
-const [emailUser, emailDomain] = CONTACT_EMAIL.split("@");
 
 /**
  * Time of the last message sent from this browser. Storage can be missing
@@ -100,7 +97,7 @@ const statusStyles = {
 };
 
 const fieldClasses =
-  "w-full rounded-md border border-input bg-background px-3.5 text-base transition-[border-color] duration-150 ease-soft placeholder:text-muted-foreground hover:border-border-strong aria-invalid:border-destructive";
+  "w-full rounded-md border border-input bg-card px-3.5 text-base transition-[border-color] duration-150 ease-soft placeholder:text-muted-foreground hover:border-border-strong aria-invalid:border-destructive";
 
 /**
  * ContactPage component.
@@ -215,91 +212,68 @@ const ContactPage: React.FC = () => {
   const StatusIcon = status && statusStyles[status.kind].Icon;
 
   return (
-    // The box fills the page down to the footer and clips the sides only (see DescriptionPage)
+    // The box fills the page down to the footer and clips the sides only, so nothing cuts the
+    // watermark halfway. On a laptop the page fits the screen with its footer, even 1366 x 768:
+    // the block is centered in the free height between the bar (md:pt-16) and the footer.
     <div className="relative isolate flex flex-1 flex-col overflow-x-clip md:pt-16">
       <Watermark className="top-10 -right-[14%] h-[24rem] md:top-[calc(50%+2rem)] md:h-[min(34rem,calc(100svh-13rem))] md:-translate-y-1/2" />
-      {/* On a laptop the page fits the screen with its footer, even 1366 x 768: no scroll for a form.
-          The two columns are centered in the free height, the text beside the form centered on it */}
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pt-28 pb-24 md:pt-36 md:pb-32 lg:my-auto lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-8">
-        <div className="animate-rise">
-          <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1]">
+      <div className="mx-auto w-full max-w-3xl px-6 pt-28 pb-24 md:pt-36 md:pb-32 lg:my-auto lg:py-8">
+        <header className="animate-rise">
+          <h1 className="text-2xl leading-[1.2] sm:text-3xl sm:leading-[1.15] md:text-4xl md:leading-[1.1] lg:text-5xl">
             Mon profil vous intéresse&nbsp;? <br />
             Contactez-moi
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             Ensemble, faisons progresser le monde...
           </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-8 flex max-w-md items-center gap-4 rounded-lg border border-border bg-card p-4 shadow-card transition-[border-color,transform] duration-200 ease-soft hover:-translate-y-0.5 hover:border-border-strong"
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-muted">
-              <Mail strokeWidth={1.75} className="size-5" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm text-muted-foreground">
-                Envoyez-moi un e-mail à
-              </span>
-              {/* Breaks only before the @ when the card is too narrow */}
-              <span className="block font-semibold">
-                <span className="whitespace-nowrap">{emailUser}</span>
-                <wbr />
-                <span className="whitespace-nowrap">@{emailDomain}</span>
-              </span>
-            </span>
-          </a>
-        </div>
+        </header>
 
         <form
           ref={formRef}
           onSubmit={handleMailSending}
           noValidate
-          aria-labelledby="contact-form-title"
-          className="w-full max-w-lg animate-rise rounded-lg border border-border bg-card p-5 shadow-card md:p-6 lg:justify-self-end"
+          aria-label="Envoyer un message"
+          className="relative mt-8 animate-rise"
         >
-          <h2 id="contact-form-title" className="text-lg md:text-xl">
-            Envoyez un message ici
-          </h2>
-
-          <div className="mt-5 space-y-4 lg:mt-4 lg:space-y-3">
+          <div className="space-y-4">
             {/* Side by side on a laptop: the page then fits a 1280 x 650 window */}
             <div className="grid gap-4 lg:grid-cols-2">
-            <div>
-              <label htmlFor="name" className="text-sm font-semibold">
-                Nom
-              </label>
-              <input
-                id="name"
-                name="name"
-                required
-                autoComplete="name"
-                placeholder="Votre nom"
-                value={values.name}
-                onChange={update("name")}
-                className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
-                {...errorProps("name")}
-              />
-              {fieldError("name")}
-            </div>
+              <div>
+                <label htmlFor="name" className="text-sm font-semibold">
+                  Nom
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  placeholder="Votre nom"
+                  value={values.name}
+                  onChange={update("name")}
+                  className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
+                  {...errorProps("name")}
+                />
+                {fieldError("name")}
+              </div>
 
-            <div>
-              <label htmlFor="email" className="text-sm font-semibold">
-                Adresse e-mail
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="vous@exemple.fr"
-                value={values.email}
-                onChange={update("email")}
-                className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
-                {...errorProps("email")}
-              />
-              {fieldError("email")}
-            </div>
+              <div>
+                <label htmlFor="email" className="text-sm font-semibold">
+                  Adresse e-mail
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="vous@exemple.fr"
+                  value={values.email}
+                  onChange={update("email")}
+                  className={cn(fieldClasses, "mt-1.5 h-11 md:h-10")}
+                  {...errorProps("email")}
+                />
+                {fieldError("email")}
+              </div>
             </div>
 
             <div>
@@ -343,32 +317,33 @@ const ContactPage: React.FC = () => {
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={sending}
-            className={buttonClasses({ className: "mt-6 w-full sm:w-auto" })}
-          >
-            {sending ? (
-              <LoaderCircle strokeWidth={1.75} className="animate-spin" />
-            ) : (
-              <Send strokeWidth={1.75} />
-            )}
-            {sending ? "Envoi en cours" : "Envoyer"}
-          </button>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <button
+              type="submit"
+              disabled={sending}
+              className={buttonClasses({ className: "w-full sm:w-auto" })}
+            >
+              {sending ? (
+                <LoaderCircle strokeWidth={1.75} className="animate-spin" />
+              ) : (
+                <Send strokeWidth={1.75} />
+              )}
+              {sending ? "Envoi en cours" : "Envoyer"}
+            </button>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted-foreground">Ou retrouvez-moi ici</span>
+              <SocialLinks />
+            </div>
+          </div>
 
           <p role="status" className="mt-4 flex items-start gap-2 text-sm empty:mt-0">
             {status && StatusIcon && (
               <>
                 <StatusIcon
                   strokeWidth={1.75}
-                  className={cn(
-                    "mt-px size-4 shrink-0",
-                    statusStyles[status.kind].color
-                  )}
+                  className={cn("mt-px size-4 shrink-0", statusStyles[status.kind].color)}
                 />
-                <span className={statusStyles[status.kind].color}>
-                  {status.text}
-                </span>
+                <span className={statusStyles[status.kind].color}>{status.text}</span>
               </>
             )}
           </p>
