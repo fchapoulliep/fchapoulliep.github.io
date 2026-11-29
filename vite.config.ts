@@ -83,8 +83,8 @@ const LEGACY_IMAGES = ["signature-logo.png", "og.png"];
 
 /**
  * GitHub Pages has no fallback for a single-page app: it serves a file, or
- * else its 404 page. Each route gets its own copy of index.html (about.html
- * answers /about) with the title, description and canonical URL of
+ * else its 404 page. Each route gets its own copy of index.html (contact.html
+ * answers /contact) with the title, description and canonical URL of
  * src/pageMeta.ts, so that search engines index it as a page of its own rather
  * than a copy of the home page. 404.html loads the app on any other path, for
  * the router to send it home, and the sitemap lists every page.

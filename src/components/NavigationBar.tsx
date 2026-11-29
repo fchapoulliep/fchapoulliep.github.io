@@ -19,7 +19,6 @@ import handleScrollTop from "../services/scrollToTopService";
 
 const pages = [
   { path: "/", label: "Accueil" },
-  { path: "/about", label: "À propos" },
   { path: "/contact", label: "Contact" },
 ];
 

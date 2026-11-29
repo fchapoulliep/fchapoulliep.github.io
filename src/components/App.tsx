@@ -18,7 +18,6 @@ import Cursor from "./Cursor";
 import NavigationBar from "./NavigationBar";
 import SiteFooter from "./SiteFooter";
 import PortfolioPage from "./PortfolioPage";
-import DescriptionPage from "./DescriptionPage";
 import ContactPage from "./ContactPage";
 import ExperiencesPage from "./ExperiencesPage";
 import StaggerReveal from "./StaggerReveal";
@@ -78,11 +77,12 @@ const createRouter = () =>
         element: <Layout />,
         children: [
           { path: "/", element: <PortfolioPage /> },
-          { path: "/about", element: <DescriptionPage /> },
           { path: "/contact", element: <ContactPage /> },
           // Reached from the home page index, not from the navigation bar
           { path: "/retours-experience", element: <ExperiencesPage /> },
-          { path: "*", element: <Navigate to="/" /> },
+          // Any other path goes home, /about too: the about page said what the
+          // home page says, and was removed on 2026-11-29
+          { path: "*", element: <Navigate to="/" replace /> },
         ],
       },
     ],

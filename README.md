@@ -5,7 +5,6 @@ Portfolio personnel de Florian Chapoullié-Pino, étudiant en deuxième année d
 
 ## Contenu du portfolio
 - **Accueil :** présentation, puis les expériences avec leur texte complet, et un sommaire qui suit le défilement sur grand écran.
-- **À propos :** parcours, intérêts pour le développement web et projets personnels.
 - **Thèmes sombre et clair :** le site s'ouvre en sombre ; un bouton de la barre bascule en clair, le nouveau thème s'ouvrant en cercle depuis le bouton.
 - **Contact :** formulaire d'envoi de message et adresse e-mail de contact.
 - **CV :** accès direct au CV au format PDF.
@@ -24,7 +23,7 @@ Le portfolio propose également des liens vers [LinkedIn](https://www.linkedin.c
 
 ## Technologies utilisées
 - React 18 et TypeScript
-- React Router (routeur de données, `createBrowserRouter`) pour la navigation entre les pages, avec de vraies adresses (`/contact`). Seul ce routeur joue les View Transitions demandées par `<Link viewTransition>` : depuis l'index de l'accueil, le numéro et le titre cliqués glissent jusqu'à leur section des retours d'expérience. GitHub Pages ne connaît que des fichiers : le build copie `index.html` pour chaque route (`about.html`, `contact.html`) et en `404.html`. Une nouvelle route s'ajoute donc aussi dans `vite.config.ts`.
+- React Router (routeur de données, `createBrowserRouter`) pour la navigation entre les pages, avec de vraies adresses (`/contact`). Seul ce routeur joue les View Transitions demandées par `<Link viewTransition>` : depuis l'index de l'accueil, le numéro et le titre cliqués glissent jusqu'à leur section des retours d'expérience. GitHub Pages ne connaît que des fichiers : le build copie `index.html` pour chaque route (`contact.html`, `retours-experience.html`) et en `404.html`. Une nouvelle route s'ajoute donc aussi dans `vite.config.ts`.
 - Tailwind CSS 4, avec les tokens du design system personnel (couleurs, polices Comfortaa et Nunito, rayons, monogramme FC) dans `src/index.css`
 - Icônes Lucide (`lucide-react`) ; les entreprises de la frise et les outils des projets se montrent par leur logo officiel (`public/logos/`), qui appartient à sa marque et ne sert qu'à l'identifier
 - IntersectionObserver du navigateur pour les apparitions au défilement (décalées de 50 ms sur l'accueil) et le sommaire des retours d'expérience ; la frise des expériences se dessine au défilement, et survoler une ligne d'une liste estompe ses voisines. Tout reste immobile quand le système demande moins d'animations.

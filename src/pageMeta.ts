@@ -24,12 +24,6 @@ export const PAGES: PageMeta[] = [
       "Portfolio de Florian Chapoullié-Pino, développeur full-stack IA en alternance chez Leveria et étudiant en Master Informatique à La Rochelle Université : projets professionnels, personnels et scolaires.",
   },
   {
-    path: "about",
-    title: "À propos | Florian Chapoullié-Pino",
-    description:
-      "Le parcours de Florian Chapoullié-Pino, développeur full-stack IA en alternance chez Leveria et étudiant en Master Informatique à La Rochelle Université.",
-  },
-  {
     path: "contact",
     title: "Contact | Florian Chapoullié-Pino",
     description:

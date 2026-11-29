@@ -94,6 +94,19 @@ test("the reports page tells all nine projects, each with its PDF", () => {
   ).not.toBeInTheDocument();
 });
 
+test("the old about page leads to the home page, which says the same", () => {
+  visit("about");
+  render(<App />);
+
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Florian Chapoullié-Pino" })
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe(import.meta.env.BASE_URL);
+  expect(
+    screen.queryByRole("link", { name: "À propos" })
+  ).not.toBeInTheDocument();
+});
+
 test("the contact form points out the missing fields and sends nothing", async () => {
   visit("contact");
   render(<App />);
