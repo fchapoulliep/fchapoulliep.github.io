@@ -101,6 +101,15 @@ test("a malformed anchor still opens the reports page", () => {
   expect(screen.getAllByRole("article")).toHaveLength(9);
 });
 
+test("the enlarged images wait for their dialog to open", () => {
+  visit("retours-experience");
+  const { container } = render(<App />);
+
+  const images = container.querySelectorAll("article img");
+  expect(images).toHaveLength(18);
+  images.forEach((image) => expect(image).toHaveAttribute("loading", "lazy"));
+});
+
 test("the old about page leads to the home page, which says the same", () => {
   visit("about");
   render(<App />);

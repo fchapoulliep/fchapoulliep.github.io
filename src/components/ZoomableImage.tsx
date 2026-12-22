@@ -42,9 +42,10 @@ const ZoomableImage: React.FC<ZoomableImageProps> = ({
         )}
       >
         <img
+          // Before src: Safari ignores a loading set after it
+          loading="lazy"
           src={src}
           alt={alt}
-          loading="lazy"
           decoding="async"
           className={cn(
             "size-full transition-transform duration-300 ease-soft group-hover:scale-[1.03]",
@@ -69,6 +70,8 @@ const ZoomableImage: React.FC<ZoomableImageProps> = ({
         className="m-auto max-h-none max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-background/85 backdrop:backdrop-blur-sm"
       >
         <img
+          // Without lazy, the closed dialog loads the image with the page
+          loading="lazy"
           src={src}
           alt={alt}
           className="block max-h-[85svh] max-w-[min(92vw,72rem)] animate-rise rounded-lg border border-border bg-white object-contain"
