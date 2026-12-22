@@ -71,14 +71,14 @@ const ExperiencesDiv = forwardRef<HTMLElement, ExperiencesDivProps>(
                 {experienceNumber(index)}
               </span>
             </p>
-            <h3 id={`${slug}-title`} className="mt-1 text-heading">
+            <h2 id={`${slug}-title`} className="mt-1 text-heading">
               <span
                 className="inline-block"
                 style={target ? { viewTransitionName: "exp-title" } : undefined}
               >
                 {title}
               </span>
-            </h3>
+            </h2>
             <div className="mt-4 max-w-prose space-y-4 leading-relaxed">
               {paragraphs.map((paragraph, i) => (
                 <p

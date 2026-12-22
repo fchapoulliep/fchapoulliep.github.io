@@ -46,7 +46,7 @@ test("the home page indexes the school projects without telling them", () => {
     `${import.meta.env.BASE_URL}retours-experience#tableau-associatif`
   );
   expect(
-    screen.queryByRole("heading", { level: 3, name: "Tableau associatif" })
+    screen.queryByRole("heading", { name: "Tableau associatif" })
   ).not.toBeInTheDocument();
   expect(
     screen.getByRole("link", { name: "Tous les retours d'expérience" })
@@ -73,7 +73,7 @@ test("an entry of the index opens the reports page at its section", async () => 
     screen.getByRole("heading", { level: 1, name: "Retours d'expérience" })
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { level: 3, name: "Symfony" })
+    screen.getByRole("heading", { level: 2, name: "Symfony" })
   ).toBeInTheDocument();
   expect(scrolled).toEqual(["symfony"]);
   vi.restoreAllMocks();
