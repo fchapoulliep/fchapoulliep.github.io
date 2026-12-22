@@ -181,31 +181,20 @@ export const personalProjects: PersonalProject[] = [
       "Remotion",
       "Python",
       "Whisper",
-      "RoFormer",
-      "Chatterbox",
-      "Orpheus (LoRA)",
       "FFmpeg",
     ],
   },
   {
     title: "Génération d'images",
     icon: ImageIcon,
-    logo: logo("comfyui.svg"),
-    logoBackground: "#211927",
-    technologies: [
-      "ComfyUI",
-      "SDXL",
-      "LoRA",
-      "Inpainting",
-      "Real-ESRGAN",
-      "BiRefNet",
-    ],
+    description:
+      "Illustrations originales en 4K, avec des personnages qui restent les mêmes d'une image à l'autre.",
   },
   {
     title: "Générateur de musique",
-    // No logo of its own for MusicGen: a sound wave in ink
+    // No logo of its own: a sound wave in ink
     icon: AudioWaveform,
     art: WaveformArt,
-    technologies: ["Python", "Flask", "Docker", "MusicGen"],
+    technologies: ["Python", "Flask", "Socket.IO", "Docker"],
   },
 ];
