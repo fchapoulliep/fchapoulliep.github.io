@@ -129,6 +129,21 @@ test("the contact form points out the missing fields and sends nothing", async (
   expect(emailjs.send).not.toHaveBeenCalled();
 });
 
+test("a message that never left says so, without an undefined reason", async () => {
+  vi.mocked(emailjs.send).mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  visit("contact");
+  render(<App />);
+
+  await userEvent.type(screen.getByLabelText("Nom"), "Ada");
+  await userEvent.type(screen.getByLabelText("Adresse e-mail"), "ada@exemple.fr");
+  await userEvent.type(screen.getByLabelText("Message"), "Bonjour");
+  await userEvent.click(screen.getByRole("button", { name: "Envoyer" }));
+
+  expect(await screen.findByRole("status")).toHaveTextContent(
+    /^Une erreur est survenue lors de l'envoi du message$/
+  );
+});
+
 test("the theme toggle switches to dark and remembers it", async () => {
   render(<App />);
 

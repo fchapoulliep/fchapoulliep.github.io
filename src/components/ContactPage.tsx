@@ -185,9 +185,10 @@ const ContactPage: React.FC = () => {
         (error) => {
           setStatus({
             kind: "error",
+            // No text when the request never left (offline, blocked by an extension)
             text:
-              "Une erreur est survenue lors de l'envoi du message : " +
-              error.text,
+              "Une erreur est survenue lors de l'envoi du message" +
+              (error.text ? ` : ${error.text}` : ""),
           });
         }
       )
