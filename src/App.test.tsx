@@ -164,6 +164,16 @@ test("an old #/ link opens its page at the address without the hash", () => {
   expect(screen.getByRole("button", { name: "Envoyer" })).toBeInTheDocument();
 });
 
+test("an old #/ link never points outside the site", () => {
+  for (const hash of ["#//example.com", "#/\\example.com"]) {
+    visit(hash);
+    redirectLegacyHashUrl();
+    expect(window.location.pathname).toBe(
+      `${import.meta.env.BASE_URL}example.com`
+    );
+  }
+});
+
 test("an old /portfolio/ address leads to the same path at the root", () => {
   expect(
     legacyBasePathTarget("/portfolio/experiences/retourSQL.pdf", "", "")
@@ -172,6 +182,8 @@ test("an old /portfolio/ address leads to the same path at the root", () => {
     legacyBasePathTarget("/portfolio/retours-experience", "?a=1", "#sql")
   ).toBe("/retours-experience?a=1#sql");
   expect(legacyBasePathTarget("/portfolio", "", "")).toBe("/");
+  // One slash only: "//example.com" would send the visitor to another site
+  expect(legacyBasePathTarget("/portfolio//example.com", "", "")).toBe("/example.com");
   expect(legacyBasePathTarget("/portfolio/", "", "#/contact")).toBe("/#/contact");
   expect(legacyBasePathTarget("/contact", "", "")).toBeNull();
   expect(legacyBasePathTarget("/portfolios", "", "")).toBeNull();

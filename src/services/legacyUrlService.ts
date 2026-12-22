@@ -21,7 +21,8 @@ export const legacyBasePathTarget = (
   }
   return (
     import.meta.env.BASE_URL +
-    pathname.slice(OLD_BASE.length + 1) +
+    // Every leading slash goes: "//example.com" would lead to another site
+    pathname.slice(OLD_BASE.length).replace(/^\/+/, "") +
     search +
     hash
   );
@@ -55,7 +56,9 @@ export const redirectLegacyHashUrl = () => {
     window.history.replaceState(
       null,
       "",
-      import.meta.env.BASE_URL + hash.slice(2)
+      // Every leading slash goes, backslashes too: the browser reads "//name" as
+      // another site and refuses it, which left the page blank
+      import.meta.env.BASE_URL + hash.replace(/^#[/\\]+/, "")
     );
   }
 };
