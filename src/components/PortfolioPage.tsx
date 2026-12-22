@@ -136,7 +136,7 @@ const PortfolioPage: React.FC = () => {
       <section
         id="experiences"
         aria-labelledby="experiences-title"
-        className="mx-auto max-w-6xl scroll-mt-16 px-6 pt-16 pb-20 md:pt-20 md:pb-24"
+        className="mx-auto w-full max-w-6xl scroll-mt-16 px-6 pt-16 pb-20 md:pt-20 md:pb-24"
       >
         <SectionTitle id="experiences-title" icon={GraduationCap}>
           Projets scolaires
