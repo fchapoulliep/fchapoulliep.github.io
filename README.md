@@ -1,6 +1,6 @@
 ## Portfolio de Florian Chapoullié-Pino
 
-Portfolio personnel de Florian Chapoullié-Pino, étudiant en deuxième année de Master Informatique à l'Université de La Rochelle et développeur Full-Stack en devenir.
+Portfolio personnel de Florian Chapoullié-Pino, développeur full-stack IA en alternance chez Leveria et étudiant en deuxième année de Master Informatique à La Rochelle Université.
 **Site en ligne :** [fchapoulliep.github.io](https://fchapoulliep.github.io/)
 
 ## Contenu du portfolio
