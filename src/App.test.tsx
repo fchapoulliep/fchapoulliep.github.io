@@ -94,6 +94,13 @@ test("the reports page tells all nine projects, each with its PDF", () => {
   ).not.toBeInTheDocument();
 });
 
+test("a malformed anchor still opens the reports page", () => {
+  visit("retours-experience#%E0%");
+  render(<App />);
+
+  expect(screen.getAllByRole("article")).toHaveLength(9);
+});
+
 test("the old about page leads to the home page, which says the same", () => {
   visit("about");
   render(<App />);

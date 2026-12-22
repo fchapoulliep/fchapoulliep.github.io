@@ -53,7 +53,7 @@ const ExperiencesPage: React.FC = () => {
     // scrolls to the top on a new page, so the jump happens here, at once
     if (hash) {
       document
-        .getElementById(decodeURIComponent(hash.slice(1)))
+        .getElementById(hash.slice(1))
         ?.scrollIntoView({ block: "start" });
     }
   }, [hash]);
