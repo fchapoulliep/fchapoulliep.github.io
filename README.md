@@ -23,17 +23,17 @@ Le portfolio propose également des liens vers [LinkedIn](https://www.linkedin.c
 
 ## Technologies utilisées
 - React 18 et TypeScript
-- React Router (routeur de données, `createBrowserRouter`) pour la navigation entre les pages, avec de vraies adresses (`/contact`). Seul ce routeur joue les View Transitions demandées par `<Link viewTransition>` : depuis l'index de l'accueil, le numéro et le titre cliqués glissent jusqu'à leur section des retours d'expérience. GitHub Pages ne connaît que des fichiers : le build copie `index.html` pour chaque route (`contact.html`, `retours-experience.html`) et en `404.html`. Une nouvelle route s'ajoute donc aussi dans `vite.config.ts`.
+- React Router (routeur de données, `createBrowserRouter`) pour la navigation entre les pages, avec de vraies adresses (`/contact`). Seul ce routeur joue les View Transitions demandées par `<Link viewTransition>` : depuis l'index de l'accueil, le numéro et le titre cliqués glissent jusqu'à leur section des retours d'expérience. GitHub Pages ne connaît que des fichiers : le build copie `index.html` pour chaque route (`contact.html`, `retours-experience.html`) et en `404.html`. Une nouvelle route s'ajoute donc dans `src/components/App.tsx` et dans `src/pageMeta.ts` : c'est cette liste que lit `vite.config.ts` pour écrire les pages et le `sitemap.xml`.
 - Tailwind CSS 4, avec les tokens du design system personnel (couleurs, polices Comfortaa et Nunito, rayons, monogramme FC) dans `src/index.css`
 - Icônes Lucide (`lucide-react`) ; les entreprises de la frise et les outils des projets se montrent par leur logo officiel (`public/logos/`), qui appartient à sa marque et ne sert qu'à l'identifier
 - IntersectionObserver du navigateur pour les apparitions au défilement (décalées de 50 ms sur l'accueil) et le sommaire des retours d'expérience ; la frise des expériences se dessine au défilement, et survoler une ligne d'une liste estompe ses voisines. Tout reste immobile quand le système demande moins d'animations.
+- EmailJS (`@emailjs/browser`) pour l'envoi du formulaire de contact
+- Vite pour le développement et le build, Vitest pour les tests
 
 ## Lancer en local
 - `npm install`, puis `npm start` (serveur de développement Vite)
 - `npm test` pour les tests, `npm run build` pour le build dans `build/`
-- `npm run deploy` publie `build/` sur GitHub Pages
-- EmailJS (`@emailjs/browser`) pour l'envoi du formulaire de contact
-- Vite pour le développement et le build, Vitest pour les tests
+- `npm run deploy` construit le site et pousse `build/` sur la branche `gh-pages`, que GitHub Pages sert telle quelle. Pousser sur `main` ne met donc rien en ligne.
 
 ## Racine du domaine
 Depuis le 2026-11-09, le portfolio est la racine du domaine GitHub Pages : le dépôt s'appelle `fchapoulliep.github.io` (il s'appelait `portfolio` et répondait sous `/portfolio/`), et les dex restent servis sous leur propre chemin (`/3dpokedex/`, `/dragondex3d/`, etc.). À ce titre, le site porte pour tout le domaine :
